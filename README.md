@@ -4,11 +4,13 @@
 
 Generate a self-contained SVG from a public LeetCode profile. The card combines a portrait, global rank, solved counts, difficulty bars and a 365-day submission calendar. The builder generates Markdown, centered HTML and direct image links.
 
-[![Tanay Umre’s LeetCode activity in Radical](https://leetgraph-nine.vercel.app/api/card?username=TANAY_UMRE)](https://leetcode.com/u/TANAY_UMRE/)
+<p align="center">
+  <a href="https://leetgraph-nine.vercel.app/api/card?username=TANAY_UMRE&amp;theme=radical"><img src="https://leetgraph-nine.vercel.app/api/card?username=TANAY_UMRE&amp;theme=radical&amp;width=560&amp;hide_heatmap=true" width="560" alt="Tanay Umre’s LeetCode activity in Radical" /></a><br />
+  <a href="https://leetgraph-nine.vercel.app/api/card?username=OmAmar&amp;theme=tokyo_night"><img src="https://leetgraph-nine.vercel.app/api/card?username=OmAmar&amp;theme=tokyo_night&amp;width=560&amp;hide_heatmap=true" width="560" alt="Om Amar’s LeetCode activity in Tokyo Night" /></a><br />
+  <a href="https://leetgraph-nine.vercel.app/api/card?username=Ashish_Pakhale&amp;theme=github_dark"><img src="https://leetgraph-nine.vercel.app/api/card?username=Ashish_Pakhale&amp;theme=github_dark&amp;width=560&amp;hide_heatmap=true" width="560" alt="Ashish Pakhale’s LeetCode activity in GitHub Dark" /></a>
+</p>
 
-[![Om Amar’s LeetCode activity in Tokyo Night](https://leetgraph-nine.vercel.app/api/card?username=OmAmar&theme=tokyo_night)](https://leetcode.com/u/OmAmar/)
-
-The builder starts with these two live examples. Enter your LeetCode username to customize and copy your own card. Clear the username or choose Reset to return to the examples.
+Select a compact preview to see its full heatmap. The builder starts with these three live examples. Enter your LeetCode username to customize and copy your own card. Clear the username or choose Reset to return to the examples.
 
 ## Run locally
 
