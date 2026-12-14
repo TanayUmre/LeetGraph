@@ -1,0 +1,27 @@
+{
+  "name": "leetcode-activity",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "tsx watch --include src/**/*.ts dev.ts",
+    "previews": "tsx tests/preview.ts",
+    "test": "tsx --test tests/*.test.ts",
+    "lint": "biome lint .",
+    "check": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  },
+  "dependencies": {
+    "sharp": "^0.35.6"
+  }
+}

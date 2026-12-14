@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LeetCode Activity · README card builder</title><link rel="stylesheet" href="/src/site.css"></head>
+<body>
+<header><nav><span class="mark"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h4l4-10 4 18 4-8h4"/></svg></span>LeetCode Activity<a id="source" href="https://github.com/" hidden>GitHub ↗</a></nav></header>
+<main>
+<h1>README card builder</h1><p>Turn your public LeetCode activity into a single SVG for your GitHub profile.</p>
+<div class="layout">
+<form>
+<div class="row"><h2>Customize</h2><button type="reset">Reset</button></div>
+<label>LeetCode username<input name="username" value="TANAY_UMRE" required pattern="[A-Za-z0-9_\-]{1,40}" spellcheck="false"></label>
+<label>Display name<input name="name" placeholder="Use profile name" maxlength="80"></label>
+<div class="pair"><label>Theme<select name="theme"></select></label><label>Width (px)<input name="width" type="number" min="320" max="2000" required value="800"></label></div>
+<fieldset><legend>Show on card</legend><div id="flags"></div></fieldset>
+<details><summary>Colors &amp; corners</summary><div id="colors"></div><label>Corner radius<input type="number" name="radius" min="0" max="32" value="18" required></label></details>
+</form>
+<section><div class="row"><h2>Preview</h2><small id="status" role="status"></small></div>
+<div id="stage"><img id="card" alt="LeetCode activity preview"></div>
+<div class="output"><h2>Embed your card</h2><div class="tabs"><button type="button" data-kind="Markdown">Markdown</button><button type="button" data-kind="HTML">HTML</button><button type="button" data-kind="Image URL">Image URL</button></div>
+<textarea aria-label="Embed code" readonly></textarea><div class="row"><small>Stats refresh about hourly</small><button type="button" id="copy">Copy Markdown</button></div></div>
+</section></div>
+<footer>Unofficial community project · Not affiliated with LeetCode</footer>
+</main><script type="module" src="/src/site.ts"></script></body></html>
