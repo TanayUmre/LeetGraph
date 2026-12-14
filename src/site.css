@@ -239,9 +239,7 @@ footer {
   .layout {
     grid-template-columns: 1fr;
   }
-  section {
-    grid-row: 1;
-  }
+
   main {
     max-width: 740px;
   }
@@ -255,4 +253,23 @@ footer {
   small {
     font-size: 11px;
   }
+}
+
+figure {
+  margin: 16px 0 24px;
+  background: #15181d;
+  border: 1px solid #30343a;
+  border-radius: 16px;
+  padding: clamp(8px, 1.5vw, 19px);
+}
+figcaption {
+  color: #adb5c2;
+  margin: 0 0 12px 4px;
+}
+figure img {
+  display: block;
+  margin: auto;
+}
+#examples .row {
+  flex-wrap: wrap;
 }

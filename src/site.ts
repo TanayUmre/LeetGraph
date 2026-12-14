@@ -7,7 +7,7 @@ const form = get<HTMLFormElement>("form"),
   copy = get<HTMLButtonElement>("#copy"),
   code = get<HTMLTextAreaElement>("textarea");
 const source = get<HTMLAnchorElement>("#source");
-const repo = import.meta.env.VITE_SOURCE_URL;
+const repo = import.meta.env.VITE_SOURCE_URL || "https://github.com/TanayUmre/LeetGraph";
 if (/^https:\/\/github\.com\/[\w-]+\/[\w.-]+\/?$/.test(repo)) {
   source.href = repo;
   source.hidden = false;
@@ -45,7 +45,11 @@ function update() {
   status.textContent = "Check your settings";
   copy.textContent = "Copy " + kind;
   for (const b of tabs) b.setAttribute("aria-pressed", String(kind === b.dataset.kind));
-  if (!form.checkValidity()) return;
+  const empty = !get<HTMLInputElement>('[name="username"]').value.trim();
+  get("#examples").hidden = !empty;
+  get("#personal").hidden = empty;
+  card.hidden = true;
+  if (empty || !form.checkValidity()) return;
   const q = new URLSearchParams();
   for (const [k, v] of new FormData(form)) {
     const s = String(v).trim();
@@ -83,6 +87,7 @@ function update() {
         : url;
   card.style.width = o.width + "px";
   if (url === loadedUrl) {
+    card.hidden = false;
     copy.disabled = false;
     status.textContent = "SVG · " + o.width + " px";
     return;

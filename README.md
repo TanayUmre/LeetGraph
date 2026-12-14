@@ -1,10 +1,14 @@
-# LeetCode Activity
+# LeetGraph
+
+[Build your card](https://leetgraph-nine.vercel.app/)
 
 Generate a self-contained SVG from a public LeetCode profile. The card combines a portrait, global rank, solved counts, difficulty bars and a 365-day submission calendar. The builder generates Markdown, centered HTML and direct image links.
 
-[![Tanay Umre’s LeetCode activity in Radical](previews/radical.svg)](https://leetcode.com/u/TANAY_UMRE/)
+[![Tanay Umre’s LeetCode activity in Radical](https://leetgraph-nine.vercel.app/api/card?username=TANAY_UMRE)](https://leetcode.com/u/TANAY_UMRE/)
 
-[Light preview](previews/light.svg) · Both repository images are snapshots generated from Tanay’s public profile. Embed the API URL for updates.
+[![Om Amar’s LeetCode activity in Tokyo Night](https://leetgraph-nine.vercel.app/api/card?username=OmAmar&theme=tokyo_night)](https://leetcode.com/u/OmAmar/)
+
+The builder starts with these two live examples. Enter your LeetCode username to customize and copy your own card. Clear the username or choose Reset to return to the examples.
 
 ## Run locally
 
@@ -20,8 +24,8 @@ Open the [builder](http://127.0.0.1:5173/) or the [SVG endpoint](http://127.0.0.
 ## Deploy to Vercel
 
 1. From the project root run `npm run build`, then `npx vercel@latest login`. Complete the sign-in in your browser.
-2. Run `npx vercel@latest --prod`. Choose your personal scope, create a project named `leetcode-activity` and use `./` as the root. Keep the Vite build settings. The included `vercel.json` selects `npm run build`, output directory `dist` and a 15-second function limit. Vercel serves `api/card.ts` separately.
-3. Alternatively, push the source and lockfile to GitHub, import that repository at [Vercel New Project](https://vercel.com/new), select Vite and deploy from the repository root. To show a source link, set `VITE_SOURCE_URL` to the full HTTPS GitHub repository URL before building. This value is public.
+2. Run `npx vercel@latest --prod`. Choose your personal scope, create a project named `leetgraph` and use `./` as the root. Keep the Vite build settings. The included `vercel.json` selects `npm run build`, output directory `dist` and a 15-second function limit. Vercel serves `api/card.ts` separately.
+3. Alternatively, push the source and lockfile to GitHub, import that repository at [Vercel New Project](https://vercel.com/new), select Vite and deploy from the repository root. To override the default LeetGraph source link, set `VITE_SOURCE_URL` to the full HTTPS GitHub repository URL before building. This value is public.
 4. Open the stable production domain in a signed-out browser. Check that `/api/card?username=TANAY_UMRE` returns a card and HTTP 200 without a sign-in prompt. A deployment that requires authentication cannot serve GitHub images.
 5. Open the builder on that production domain, enter the profile and choose **HTML → Copy HTML**. Paste into your profile README. The builder uses the current origin, so avoid copying a preview deployment or localhost link.
 
@@ -29,19 +33,19 @@ See the [Vercel deployment CLI](https://vercel.com/docs/cli/deploy) and [Node.js
 
 ## GitHub profile README
 
-Replace `YOUR-DEPLOYMENT.vercel.app` with your production domain in these examples.
+Replace `TANAY_UMRE` with your username and remove or change the optional display name.
 
 ```html
 <p align="center">
   <a href="https://leetcode.com/u/TANAY_UMRE/">
-    <img src="https://YOUR-DEPLOYMENT.vercel.app/api/card?username=TANAY_UMRE&amp;name=Tanay%20Umre&amp;theme=radical"
+    <img src="https://leetgraph-nine.vercel.app/api/card?username=TANAY_UMRE&amp;name=Tanay%20Umre&amp;theme=radical"
          alt="Tanay Umre's LeetCode Activity" width="800" />
   </a>
 </p>
 ```
 
 ```md
-[![LeetCode Activity](https://YOUR-DEPLOYMENT.vercel.app/api/card?username=TANAY_UMRE)](https://leetcode.com/u/TANAY_UMRE/)
+[![LeetCode Activity](https://leetgraph-nine.vercel.app/api/card?username=TANAY_UMRE)](https://leetcode.com/u/TANAY_UMRE/)
 ```
 
 ## API
