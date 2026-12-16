@@ -6,35 +6,36 @@
 <header><nav><span class="mark"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h4l4-10 4 18 4-8h4"/></svg></span>LeetGraph<a id="source" href="https://github.com/" hidden>GitHub ↗</a></nav></header>
 <main>
 <h1>README card builder</h1><p>Turn your public LeetCode activity into a single SVG for your GitHub profile.</p>
+<div id="examples">
+<h2>Theme gallery</h2><div class="gallery">
+<figure>
+<figcaption><a href="https://leetcode.com/u/TANAY_UMRE/">@TANAY_UMRE</a><span>Radical</span><a href="/api/card?username=TANAY_UMRE&amp;theme=radical" target="_blank" rel="noopener" aria-label="View Tanay Umre’s full card">Live card ↗</a></figcaption>
+<img src="/radical.svg" width="560" height="167" alt="Tanay Umre’s LeetCode activity in Radical">
+</figure>
+<figure>
+<figcaption><a href="https://leetcode.com/u/OmAmar/">@OmAmar</a><span>Tokyo Night</span><a href="/api/card?username=OmAmar&amp;theme=tokyo_night" target="_blank" rel="noopener" aria-label="View Om Amar’s full card">Live card ↗</a></figcaption>
+<img src="/tokyo_night.svg" width="560" height="167" alt="Om Amar’s LeetCode activity in Tokyo Night">
+</figure>
+<figure>
+<figcaption><a href="https://leetcode.com/u/Ashish_Pakhale/">@Ashish_Pakhale</a><span>GitHub Dark</span><a href="/api/card?username=Ashish_Pakhale&amp;theme=github_dark" target="_blank" rel="noopener" aria-label="View Ashish Pakhale’s full card">Live card ↗</a></figcaption>
+<img src="/github_dark.svg" width="560" height="167" alt="Ashish Pakhale’s LeetCode activity in GitHub Dark">
+</figure>
+</div>
+</div>
 <div class="layout">
 <form>
 <div class="row"><h2>Customize</h2><button type="reset">Reset</button></div>
-<label>LeetCode username<input name="username" placeholder="Enter your username" autocomplete="off" required pattern="[A-Za-z0-9_\-]{1,40}" spellcheck="false"></label>
+<label>LeetCode username<input name="username" placeholder="Enter your username" autocomplete="off" pattern="[A-Za-z0-9_\-]{1,40}" spellcheck="false"></label>
 <label>Display name<input name="name" placeholder="Use profile name" maxlength="80"></label>
-<div class="pair"><label>Theme<select name="theme"></select></label><label>Width (px)<input name="width" type="number" min="320" max="2000" required value="800"></label></div>
+<div class="pair"><label>Card theme<select name="theme"></select></label><label>Width (px)<input name="width" type="number" min="320" max="2000" required value="800"></label></div>
 <fieldset><legend>Show on card</legend><div id="flags"></div></fieldset>
 <details><summary>Colors &amp; corners</summary><div id="colors"></div><label>Corner radius<input type="number" name="radius" min="0" max="32" value="18" required></label></details>
 </form>
 <section>
-<div id="examples">
-<div class="row"><h2>Live examples</h2><small>Enter a username to create your card</small></div>
-<figure>
-<figcaption><a href="https://leetcode.com/u/TANAY_UMRE/">@TANAY_UMRE</a><span>Radical</span><a href="/api/card?username=TANAY_UMRE&amp;theme=radical" target="_blank" rel="noopener" aria-label="View Tanay Umre’s full card">Full card ↗</a></figcaption>
-<img src="/api/card?username=TANAY_UMRE&amp;theme=radical&amp;width=560&amp;hide_heatmap=true" width="560" height="167" alt="Tanay Umre’s LeetCode activity in Radical">
-</figure>
-<figure>
-<figcaption><a href="https://leetcode.com/u/OmAmar/">@OmAmar</a><span>Tokyo Night</span><a href="/api/card?username=OmAmar&amp;theme=tokyo_night" target="_blank" rel="noopener" aria-label="View Om Amar’s full card">Full card ↗</a></figcaption>
-<img src="/api/card?username=OmAmar&amp;theme=tokyo_night&amp;width=560&amp;hide_heatmap=true" width="560" height="167" alt="Om Amar’s LeetCode activity in Tokyo Night">
-</figure>
-<figure>
-<figcaption><a href="https://leetcode.com/u/Ashish_Pakhale/">@Ashish_Pakhale</a><span>GitHub Dark</span><a href="/api/card?username=Ashish_Pakhale&amp;theme=github_dark" target="_blank" rel="noopener" aria-label="View Ashish Pakhale’s full card">Full card ↗</a></figcaption>
-<img src="/api/card?username=Ashish_Pakhale&amp;theme=github_dark&amp;width=560&amp;hide_heatmap=true" width="560" height="167" alt="Ashish Pakhale’s LeetCode activity in GitHub Dark">
-</figure>
-</div>
-<div id="personal" hidden>
-<div class="row"><h2>Preview</h2><small id="status" role="status"></small></div>
+<div id="personal">
+<div class="row"><h2>Card preview</h2><small id="status" role="status"></small></div>
 <div id="stage"><img id="card" alt="LeetCode activity preview"></div>
-<div class="output"><h2>Embed your card</h2><div class="tabs"><button type="button" data-kind="Markdown">Markdown</button><button type="button" data-kind="HTML">HTML</button><button type="button" data-kind="Image URL">Image URL</button></div>
+<div class="output" hidden><h2>Embed your card</h2><div class="tabs"><button type="button" data-kind="Markdown">Markdown</button><button type="button" data-kind="HTML">HTML</button><button type="button" data-kind="Image URL">Image URL</button></div>
 <textarea aria-label="Embed code" readonly></textarea><div class="row"><small>Stats refresh about hourly</small><button type="button" id="copy">Copy Markdown</button></div></div>
 </div></section></div>
 <footer>Unofficial community project · Not affiliated with LeetCode</footer>

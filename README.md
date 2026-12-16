@@ -10,7 +10,7 @@ Generate a self-contained SVG from a public LeetCode profile. The card combines 
   <a href="https://leetgraph-nine.vercel.app/api/card?username=Ashish_Pakhale&amp;theme=github_dark"><img src="https://leetgraph-nine.vercel.app/api/card?username=Ashish_Pakhale&amp;theme=github_dark&amp;width=560&amp;hide_heatmap=true" width="560" alt="Ashish Pakhale’s LeetCode activity in GitHub Dark" /></a>
 </p>
 
-Select a compact preview to see its full heatmap. The builder starts with these three live examples. Enter your LeetCode username to customize and copy your own card. Clear the username or choose Reset to return to the examples.
+Select a compact preview to see its full heatmap. The builder follows your system’s light or dark appearance. The website displays three saved theme examples above one interactive preview. With the username blank, the browser renders a fictional demo profile named Nova Byte with illustrative statistics locally, without contacting LeetCode. Enter a username to load a live card and enable embed links. Clearing the field returns to the sample.
 
 ## Run locally
 
@@ -58,7 +58,7 @@ Replace `TANAY_UMRE` with your username and remove or change the optional displa
 | --- | --- | --- |
 | username | 1–40 ASCII letters, digits, underscores or hyphens | Required |
 | name | Up to 80 characters including letters, numbers, spaces and supported punctuation | Public name, then username |
-| theme | radical, dark, github_dark, light, tokyo_night, dracula | radical |
+| theme | radical, dark, github_dark, light, tokyo_night, dracula, nord, sunset, ocean, espresso, rose, mint | radical |
 | width | Integer 320–2000 px | 800 |
 | radius | Integer 0–32 in viewBox units | 18 |
 | hide_border | true or false, outer border only | false |
@@ -77,7 +77,7 @@ Invalid input returns 400, unavailable users 404, unsupported methods 405, upstr
 
 ## How the data works
 
-- `api/card.ts` validates requests through `src/options.ts`, which also defines all six palettes. The Vite builder and the server share these settings.
+- `api/card.ts` validates requests through `src/options.ts`, which also defines all twelve palettes. The Vite builder and the server share these settings.
 - `src/leetcode.ts` sends one public [LeetCode GraphQL](https://leetcode.com/graphql/) query for the profile, site totals, accepted problem counts and the calendar years intersecting the window. The ring uses the All counts. Each bar uses its corresponding site total. Missing counts show N/A and unavailable ranks disappear.
 - Avatar retrieval depends on the returned profile. Only HTTPS LeetCode and assets.leetcode.com images are accepted, with no redirects, a 512 KiB cap and a three-second timeout. Sharp decodes validated PNG, JPEG or WebP images and embeds a resized PNG. Other sources fall back to initials. The profile request has a seven-second timeout.
 - `src/calendar.ts` includes today and the preceding 364 UTC dates. A day with at least one submission counts as active. Best streak is the longest consecutive run inside the window. Current streak ends today and is zero until today has a submission. Both are capped at 365 days. Submission totals include unsuccessful attempts. These numbers may differ from local-time or lifetime statistics.
@@ -88,7 +88,7 @@ The upstream schema is unofficial and can change. LeetCode can restrict hosting 
 
 ## Contributing
 
-Run `npm run lint`, `npm run check`, `npm test` and `npm run build` before opening a pull request. Tests use isolated offline fixtures. Use `npm run previews` to regenerate the two tracked files with live data, then inspect [the size checks](http://127.0.0.1:5173/tests/visual.html) with the development server running. Include relevant tests and visual evidence for changes to layout or date handling.
+Run `npm run lint`, `npm run check`, `npm test` and `npm run build` before opening a pull request. Tests use isolated offline fixtures. Use `npm run previews` to refresh the gallery and two full-size snapshots with live data, then inspect [the size checks](http://127.0.0.1:5173/tests/visual.html) with the development server running. Include relevant tests and visual evidence for changes to layout or date handling.
 
 ## License and credits
 

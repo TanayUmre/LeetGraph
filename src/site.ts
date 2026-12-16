@@ -1,3 +1,5 @@
+import { render } from "./render.js";
+import { sample } from "./sample.js";
 import { themes, colors, flags, options, escapeXML } from "./options.js";
 const get = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector<T>(s) as T;
 const form = get<HTMLFormElement>("form"),
@@ -12,11 +14,13 @@ if (/^https:\/\/github\.com\/[\w-]+\/[\w.-]+\/?$/.test(repo)) {
   source.href = repo;
   source.hidden = false;
 }
-Object.keys(themes).forEach((v, i) => {
-  select.add(
-    new Option(["Radical", "Dark", "GitHub Dark", "Light", "Tokyo Night", "Dracula"][i], v),
-  );
-});
+for (const key of Object.keys(themes)) {
+  const title = key
+    .split("_")
+    .map((word) => (word === "github" ? "GitHub" : word[0].toUpperCase() + word.slice(1)))
+    .join(" ");
+  select.add(new Option(title, key));
+}
 for (const [i, k] of flags.entries())
   get("#flags").insertAdjacentHTML(
     "beforeend",
@@ -36,6 +40,11 @@ let kind = "Markdown",
   timer = 0,
   version = 0;
 const tabs = document.querySelectorAll<HTMLButtonElement>(".tabs button");
+function showCard(blob: Blob) {
+  URL.revokeObjectURL(card.src);
+  card.src = URL.createObjectURL(blob);
+  card.hidden = false;
+}
 let loadedUrl = "";
 function update() {
   const token = ++version;
@@ -46,10 +55,9 @@ function update() {
   copy.textContent = "Copy " + kind;
   for (const b of tabs) b.setAttribute("aria-pressed", String(kind === b.dataset.kind));
   const empty = !get<HTMLInputElement>('[name="username"]').value.trim();
-  get("#examples").hidden = !empty;
-  get("#personal").hidden = empty;
+  get(".output").hidden = empty;
   card.hidden = true;
-  if (empty || !form.checkValidity()) return;
+  if (!form.checkValidity()) return;
   const q = new URLSearchParams();
   for (const [k, v] of new FormData(form)) {
     const s = String(v).trim();
@@ -69,11 +77,19 @@ function update() {
   for (const k of flags)
     if (!form.elements.namedItem(k) || !get<HTMLInputElement>("[name=" + k + "]").checked)
       q.set(k, "true");
+  if (empty) q.set("username", sample.username);
   let o: ReturnType<typeof options>;
   try {
     o = options(q);
   } catch {
     status.textContent = "Check username or display name";
+    return;
+  }
+  card.style.width = o.width + "px";
+  if (empty) {
+    loadedUrl = "";
+    showCard(new Blob([render(sample, o)], { type: "image/svg+xml" }));
+    status.textContent = "Fictional demo · " + o.width + " px";
     return;
   }
   const url = location.origin + "/api/card?" + q;
@@ -85,7 +101,6 @@ function update() {
       : kind === "HTML"
         ? `<p align="center"><a href="${link}"><img src="${escapeXML(url)}" alt="${escapeXML(alt)}" width="${o.width}" /></a></p>`
         : url;
-  card.style.width = o.width + "px";
   if (url === loadedUrl) {
     card.hidden = false;
     copy.disabled = false;
@@ -99,9 +114,7 @@ function update() {
       const blob = await response.blob();
       if (token !== version) return;
       if (!blob.type.startsWith("image/svg+xml")) throw Error();
-      URL.revokeObjectURL(card.src);
-      card.src = URL.createObjectURL(blob);
-      card.hidden = false;
+      showCard(blob);
       loadedUrl = response.ok ? url : "";
       copy.disabled = !response.ok;
       status.textContent = response.ok ? "SVG · " + o.width + " px" : "Unavailable";
